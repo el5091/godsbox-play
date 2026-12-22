@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Godsbox</title>
   <meta name="description" content="Describe an island and what's coming for it. Watch its people live, nudge them as their god, and read the Book of how it ended.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%230d0b1a' d='M0 0h16v16H0z'/%3E%3Cpath fill='%233f80d8' d='M1 11h14v3H1z'/%3E%3Cpath fill='%237dff9a' d='M3 9h10v2H3zM5 7h6v2H5z'/%3E%3Cpath fill='%23ffcf5a' d='M7 2h2v3H7z'/%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/index-BgUDrqgX.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DR_5DFp_.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%230d0b1a' d='M0 0h16v16H0z'/%3E%3Cpath fill='%233f80d8' d='M1 11h14v3H1z'/%3E%3Cpath fill='%237dff9a' d='M3 9h10v2H3zM5 7h6v2H5z'/%3E%3Cpath fill='%23ffcf5a' d='M7 2h2v3H7z'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/index-B_4VMWRN.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DssU6enJ.css">
 </head>
 <body>
   <header id="hud">
@@ -38,6 +38,8 @@
     </div>
     <div class="label">Pause for big moments</div>
     <div class="soundRow"><button class="ink" id="autoPause" aria-pressed="true">On</button><small class="dim">the first warning, a first death, Doom Day, prophecies</small></div>
+    <div class="label">Guided island</div>
+    <div class="soundRow"><button class="ink" id="startGuide">Start</button><small class="dim">learn the game on a small island; this one is kept</small></div>
   </div>
 
   <div id="layout">
@@ -114,6 +116,10 @@
     <div class="card imagine">
       <div class="eyebrow">Godsbox</div>
       <div class="godTitle" id="godTitle"></div>
+      <div class="guideOffer" id="guideOffer" hidden>
+        <div><b>First time here?</b> <span>Learn by saving one small island from a storm. It takes a few minutes.</span></div>
+        <span class="choices"><button class="ink primary" id="takeGuide">Show me how</button> <button class="ink" id="noGuide">No thanks</button></span>
+      </div>
       <h2>What happens on your island?</h2>
       <textarea id="premise" rows="3" spellcheck="false" placeholder="100 people on an island prepare for an alien invasion in 40 days"></textarea>
       <div class="label">As the Weaver reads it</div>
@@ -167,6 +173,12 @@
       <div id="timelinesBody"></div>
     </div>
   </div>
+  <div id="guideRing" hidden aria-hidden="true"></div>
+  <section id="guide" aria-label="Guide" hidden>
+    <p id="guideText" role="status" aria-live="polite"></p>
+    <div id="guideButtons"></div>
+    <div class="foot"><span id="guideCount"></span><button id="skipGuide" data-guide="skip">Skip the guide</button></div>
+  </section>
   <input type="file" id="openFile" accept=".godsbox,application/json" hidden>
 
 </body>
