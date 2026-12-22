@@ -5,9 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Godsbox</title>
   <meta name="description" content="Describe an island and what's coming for it. Watch its people live, nudge them as their god, and read the Book of how it ended.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Godsbox">
+  <meta property="og:description" content="Describe an island and what's coming for it. Then be its god.">
+  <meta property="og:url" content="https://el5091.github.io/godsbox-play/">
+  <meta property="og:image" content="https://el5091.github.io/godsbox-play/preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A pixel-art island seen from above, with its camp in the middle">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%230d0b1a' d='M0 0h16v16H0z'/%3E%3Cpath fill='%233f80d8' d='M1 11h14v3H1z'/%3E%3Cpath fill='%237dff9a' d='M3 9h10v2H3zM5 7h6v2H5z'/%3E%3Cpath fill='%23ffcf5a' d='M7 2h2v3H7z'/%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/index-BaWTBsA4.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-ByHYMxxi.css">
+  <script type="module" crossorigin src="./assets/index-Cz5cganC.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-lPDyTC6N.css">
 </head>
 <body>
   <header id="hud">
@@ -163,6 +172,7 @@
       <button class="close" id="closeBook" title="Close (Esc)" aria-label="Close the Book"><i data-icon="close"></i></button>
       <div id="bookBody"></div>
       <div class="actions">
+        <button id="bookPicture" class="ink" title="Save or share this Book as a picture">Picture</button>
         <button id="bookNewWorld" class="ink">A new world</button>
         <button id="keepWatching" class="ink primary">Keep watching</button>
       </div>
@@ -185,6 +195,19 @@
     <div class="card timelines journal" role="dialog" aria-label="The God's Journal">
       <button class="close" id="closeJournal" title="Close (Esc)" aria-label="Close the Journal"><i data-icon="close"></i></button>
       <div id="journalBody"></div>
+    </div>
+  </div>
+  <div class="overlay" id="picture" hidden>
+    <div class="card timelines picture" role="dialog" aria-label="Picture of the Book">
+      <button class="close" id="closePicture" title="Close (Esc)" aria-label="Close the picture"><i data-icon="close"></i></button>
+      <div class="eyebrow">A picture of the Book</div>
+      <img id="pictureImage" alt="" hidden>
+      <p class="note" id="pictureNote" role="status"></p>
+      <div class="share" id="pictureButtons" hidden>
+        <button class="ink primary" id="sharePicture">Share…</button>
+        <button class="ink" id="savePicture">Save</button>
+        <button class="ink" id="copyPicture">Copy</button>
+      </div>
     </div>
   </div>
   <input type="file" id="openJournalFile" accept=".godsjournal,application/json" hidden>
