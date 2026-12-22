@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Godsbox</title>
+  <meta name="description" content="Describe an island and what's coming for it. Watch its people live, nudge them as their god, and read the Book of how it ended.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%230d0b1a' d='M0 0h16v16H0z'/%3E%3Cpath fill='%233f80d8' d='M1 11h14v3H1z'/%3E%3Cpath fill='%237dff9a' d='M3 9h10v2H3zM5 7h6v2H5z'/%3E%3Cpath fill='%23ffcf5a' d='M7 2h2v3H7z'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/index-paYBjnrc.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C09-KB03.css">
+</head>
+<body>
+  <header id="hud">
+    <div class="logo">Godsbox</div>
+    <div class="rule"></div>
+    <div class="clock"><i id="clockIcon" data-icon="sun" data-size="20"></i><b id="clock">The First Day</b><span id="clockTime" class="dim"></span></div>
+    <div class="stat" title="Islanders alive"><i data-icon="souls"></i><b id="pop">100</b> <span class="dim">souls</span></div>
+    <div class="stat" id="seasonStat" title="The season"><i id="seasonIcon" data-icon="sprout"></i><b id="season"></b></div>
+    <div class="stat" title="Food stored at camp"><i data-icon="stores"></i><b id="stock">100</b> <span class="dim">in store</span></div>
+    <div class="stat" title="Island morale: the average mood"><i data-icon="spirits"></i><b id="morale">60%</b> <span class="dim">spirits</span></div>
+    <div class="stat" title="Who leads the island"><i data-icon="crown"></i><span class="dim">led by</span> <a id="leader" class="who">nobody yet</a></div>
+    <div class="stat" id="faithStat" title="How much the island believes in you" hidden><i data-icon="eye"></i><b id="faith"></b> <span class="dim">faith</span></div>
+    <div class="stat" id="projectStat" title="What the builders are working on" hidden><i data-icon="hammer"></i><span id="project"></span></div>
+    <div class="spacer"></div>
+    <div class="stat" id="doomStat" title="The Doom Clock" hidden><i data-icon="hourglass" data-size="20"></i><span id="doom"></span></div>
+    <button id="openTimelines" class="ink" title="Rewind, branch, save and share (T)"><i data-icon="branch" data-size="20"></i>Timelines</button>
+    <button id="openBook" class="ink" title="Read the Book (B)"><i data-icon="book" data-size="20"></i>The Book</button>
+    <button id="openSettings" class="square" title="Settings" aria-label="Settings" aria-expanded="false" aria-controls="settings"><i data-icon="settings" data-size="20"></i></button>
+  </header>
+  <div class="float" id="settings" role="dialog" aria-label="Settings" hidden>
+    <div class="label">Look</div>
+    <div class="looks" id="looks"></div>
+    <div class="label">Sound</div>
+    <div class="soundRow">
+      <button class="ink" id="soundToggle" aria-pressed="true">On</button>
+      <input type="range" id="soundVolume" min="0" max="100" aria-label="Volume">
+    </div>
+    <div class="label">Pause for big moments</div>
+    <div class="soundRow"><button class="ink" id="autoPause" aria-pressed="true">On</button><small class="dim">the first warning, a first death, Doom Day, prophecies</small></div>
+  </div>
+
+  <div id="layout">
+    <aside id="controls">
+      <div>
+        <div class="eyebrow" id="islandOf">The Isle of</div>
+        <h1 id="islandName">Kaelo</h1>
+      </div>
+      <p class="premise" id="premiseText"></p>
+      <div>
+        <div class="label">As the Weaver read it</div>
+        <div class="ledger" id="readChips"></div>
+      </div>
+      <div class="redraw">Redraw as <span id="terrain"></span></div>
+      <div id="foretoldBox" hidden>
+        <div class="label">Foretold</div>
+        <ul class="foretold" id="foretold"></ul>
+      </div>
+      <section id="inspect" hidden></section>
+      <div class="spacer"></div>
+      <button id="newWorld" class="seal" title="Imagine a new world (I)"><span><i data-icon="seal" data-size="22"></i></span>Imagine a new world</button>
+      <div class="keys">Drag to pan · scroll to zoom · click someone to follow their day.<br>
+        Space pause · 1–3 speed · N to morning · J to Doom Day · B the Book · T timelines · F fit · I new world<br>
+        Your hand: pick a power, then click the island · Esc to put it down</div>
+    </aside>
+
+    <main id="stage">
+      <div id="view">
+        <canvas id="map"></canvas>
+        <div class="scan" aria-hidden="true"></div>
+        <div class="float" id="tileInfo" hidden></div>
+        <div id="omen" role="status" aria-live="polite"></div>
+        <section class="float" id="hand" aria-label="Your hand">
+          <div class="label"><span id="handTitle">Your hand</span> <span id="grace" hidden></span></div>
+          <div class="council" id="council" hidden></div>
+          <div class="schools" id="schools" role="tablist" aria-label="Schools of power"></div>
+          <div class="powers" id="powers"></div>
+          <div class="ideas" id="ideas" hidden></div>
+          <div class="hint" id="aimHint" role="status" aria-live="polite"></div>
+        </section>
+        <div class="float" id="summary" hidden>
+          <button class="close" id="closeSummary" title="Close" aria-label="Close"><i data-icon="close"></i></button>
+          <div class="label">While you were away</div>
+          <div id="summaryText"></div>
+        </div>
+      </div>
+      <footer id="timebar">
+        <div class="speeds" id="speeds"></div>
+        <div class="rule"></div>
+        <button data-skip="morning" class="skip" title="Skip to the next morning (N)">to morning</button>
+        <button data-skip="1" class="skip" title="Skip one day">a day</button>
+        <button data-skip="7" class="skip" title="Skip a week">a week</button>
+        <button data-skip="doom" class="skip doom" id="skipDoom" title="Jump to Doom Day (J)" hidden>to Doom Day</button>
+        <div class="rule"></div>
+        <div id="viewControls">
+          <button id="zoomOut" class="square" title="Zoom out (−)" aria-label="Zoom out"><i data-icon="minus"></i></button>
+          <span id="zoomLabel">100%</span>
+          <button id="zoomIn" class="square" title="Zoom in (+)" aria-label="Zoom in"><i data-icon="plus"></i></button>
+          <button id="fit" class="square" title="Show the whole island (F)" aria-label="Show the whole island"><i data-icon="fit"></i></button>
+        </div>
+      </footer>
+    </main>
+
+    <aside id="chronicle">
+      <div class="heading"><div class="title">The Chronicle</div><div class="dim">kept since the first day</div></div>
+      <div id="feed"><p class="empty">Nothing has happened yet. Give them time.</p></div>
+    </aside>
+  </div>
+
+  <div class="overlay" id="imagine" hidden>
+    <div class="card imagine">
+      <div class="eyebrow">Godsbox</div>
+      <div class="godTitle" id="godTitle"></div>
+      <h2>What happens on your island?</h2>
+      <textarea id="premise" rows="3" spellcheck="false" placeholder="100 people on an island prepare for an alien invasion in 40 days"></textarea>
+      <div class="label">As the Weaver reads it</div>
+      <div class="ledger" id="readAs"></div>
+      <div class="label">Your rules</div>
+      <div class="rules" id="rules"></div>
+      <div class="rules" id="difficulty" aria-label="How hard"></div>
+      <div class="label">Foretell <span class="dim">(up to three; the Book will say if they came true)</span></div>
+      <div class="prophecyPick" id="prophecyPick"></div>
+      <div class="label">Start from a preset</div>
+      <div class="presets" id="presets"></div>
+      <div class="label">Or try</div>
+      <div class="examples" id="examples"></div>
+      <div class="actions">
+        <button id="surprise" class="ink"><i data-icon="dice"></i>Surprise me</button>
+        <button id="begin" class="ink primary">Begin</button>
+      </div>
+      <div class="continue" id="continue" hidden></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="doomDay" hidden>
+    <div class="titlePage" role="dialog" aria-labelledby="doomHeadline">
+      <div class="eyebrow" id="doomDayName">The Hundredth Day</div>
+      <div class="ornament"><i data-icon="fleuron" data-size="26"></i></div>
+      <p class="arrival" id="doomArrival"></p>
+      <div class="redRule"></div>
+      <div class="eyebrow">and so it ended</div>
+      <h2 id="doomHeadline"></h2>
+      <p class="outcome" id="doomOutcome"></p>
+      <p class="toll" id="doomToll"></p>
+      <p class="favor" id="doomFavor" hidden></p>
+      <button class="ink primary" id="readBook"><i data-icon="book" data-size="20"></i>Read the Book</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="book" hidden>
+    <div class="book">
+      <button class="close" id="closeBook" title="Close (Esc)" aria-label="Close the Book"><i data-icon="close"></i></button>
+      <div id="bookBody"></div>
+      <div class="actions">
+        <button id="bookNewWorld" class="ink">A new world</button>
+        <button id="keepWatching" class="ink primary">Keep watching</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="timelines" hidden>
+    <div class="card timelines" role="dialog" aria-label="Timelines">
+      <button class="close" id="closeTimelines" title="Close (Esc)" aria-label="Close the timelines"><i data-icon="close"></i></button>
+      <div id="timelinesBody"></div>
+    </div>
+  </div>
+  <input type="file" id="openFile" accept=".godsbox,application/json" hidden>
+
+</body>
+</html>
