@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Godsbox</title>
   <meta name="description" content="Describe an island and what's coming for it. Watch its people live, nudge them as their god, and read the Book of how it ended.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%230d0b1a' d='M0 0h16v16H0z'/%3E%3Cpath fill='%233f80d8' d='M1 11h14v3H1z'/%3E%3Cpath fill='%237dff9a' d='M3 9h10v2H3zM5 7h6v2H5z'/%3E%3Cpath fill='%23ffcf5a' d='M7 2h2v3H7z'/%3E%3C/svg%3E">
-  <script type="module" crossorigin src="./assets/index-paYBjnrc.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-C09-KB03.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%230d0b1a' d='M0 0h16v16H0z'/%3E%3Cpath fill='%233f80d8' d='M1 11h14v3H1z'/%3E%3Cpath fill='%237dff9a' d='M3 9h10v2H3zM5 7h6v2H5z'/%3E%3Cpath fill='%23ffcf5a' d='M7 2h2v3H7z'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/index-BgUDrqgX.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DR_5DFp_.css">
 </head>
 <body>
   <header id="hud">
@@ -23,6 +23,7 @@
     <div class="stat" id="projectStat" title="What the builders are working on" hidden><i data-icon="hammer"></i><span id="project"></span></div>
     <div class="spacer"></div>
     <div class="stat" id="doomStat" title="The Doom Clock" hidden><i data-icon="hourglass" data-size="20"></i><span id="doom"></span></div>
+    <button id="openMore" class="square" title="More" aria-label="More" aria-expanded="false" aria-controls="hud"><i data-icon="more" data-size="20"></i></button>
     <button id="openTimelines" class="ink" title="Rewind, branch, save and share (T)"><i data-icon="branch" data-size="20"></i>Timelines</button>
     <button id="openBook" class="ink" title="Read the Book (B)"><i data-icon="book" data-size="20"></i>The Book</button>
     <button id="openSettings" class="square" title="Settings" aria-label="Settings" aria-expanded="false" aria-controls="settings"><i data-icon="settings" data-size="20"></i></button>
@@ -79,17 +80,20 @@
         </section>
         <div class="float" id="summary" hidden>
           <button class="close" id="closeSummary" title="Close" aria-label="Close"><i data-icon="close"></i></button>
-          <div class="label">While you were away</div>
+          <div class="label" id="summaryTitle">While you were away</div>
           <div id="summaryText"></div>
         </div>
       </div>
       <footer id="timebar">
         <div class="speeds" id="speeds"></div>
         <div class="rule"></div>
+        <button id="openSkips" class="ink" aria-expanded="false" aria-controls="skips">Skip…</button>
+        <div id="skips">
         <button data-skip="morning" class="skip" title="Skip to the next morning (N)">to morning</button>
         <button data-skip="1" class="skip" title="Skip one day">a day</button>
         <button data-skip="7" class="skip" title="Skip a week">a week</button>
         <button data-skip="doom" class="skip doom" id="skipDoom" title="Jump to Doom Day (J)" hidden>to Doom Day</button>
+        </div>
         <div class="rule"></div>
         <div id="viewControls">
           <button id="zoomOut" class="square" title="Zoom out (−)" aria-label="Zoom out"><i data-icon="minus"></i></button>
