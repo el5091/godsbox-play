@@ -23,8 +23,8 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Cpath fill='%230d0b1a' d='M0 0h16v16H0z'/%3E%3Cpath fill='%233f80d8' d='M1 11h14v3H1z'/%3E%3Cpath fill='%237dff9a' d='M3 9h10v2H3zM5 7h6v2H5z'/%3E%3Cpath fill='%23ffcf5a' d='M7 2h2v3H7z'/%3E%3C/svg%3E"
     />
-    <script type="module" crossorigin src="./assets/index-BR8yJsO7.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-C2C8cTwL.css">
+    <script type="module" crossorigin src="./assets/index-og5bjO28.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BE4-0O47.css">
   </head>
   <body>
     <header id="hud">
@@ -128,7 +128,7 @@
           <div class="label">As the Weaver read it</div>
           <div class="ledger" id="readChips"></div>
         </div>
-        <div class="redraw">Redraw as <span id="terrain"></span></div>
+        <div class="redraw" id="redraw">Redraw as <span id="terrain"></span></div>
         <div id="foretoldBox" hidden>
           <div class="label">Foretold</div>
           <ul class="foretold" id="foretold"></ul>
@@ -217,6 +217,7 @@
             <button class="ink" id="noGuide">No thanks</button></span
           >
         </div>
+        <section class="guideOffer today" id="today" aria-label="The Island of the Day"></section>
         <h2 id="imagineAsk">What happens on your island?</h2>
         <textarea
           id="premise"
@@ -261,6 +262,7 @@
         <p class="toll" id="doomToll"></p>
         <p class="favor" id="doomFavor" hidden></p>
         <p class="favor deedsDone" id="doomDeeds" hidden></p>
+        <div class="firstTry" id="doomFirst" hidden></div>
         <button class="ink primary" id="readBook"><i data-icon="book" data-size="20"></i>Read the Book</button>
       </div>
     </div>
